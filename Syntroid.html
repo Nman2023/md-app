@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Discord Mod Application</title>
+  <title>MODAPP</title>
   <style>
     /* Background and snowflakes */
     body {
@@ -46,6 +46,8 @@
       width: 90%;
       max-width: 420px;
       animation: fadeIn 1.5s ease;
+      z-index: 10; /* Make sure form is above snowflakes */
+      position: relative;
     }
 
     h2 {
@@ -125,63 +127,83 @@
 </head>
 <body>
   <form id="modForm">
-    <h2>✨ Discord Mod Application ✨</h2>
+    <h2>Ghostware Mod app</h2>
 
     <label for="q1">Discord Username</label>
     <input type="text" id="q1" placeholder="e.g. user#1234" required />
 
-    <label for="q2">How old are you?</label>
+    <label for="q2">How old are you</label>
     <input type="text" id="q2" placeholder="Your age" required />
 
     <label for="q3">Why do you want to be a mod?</label>
     <textarea id="q3" rows="3" placeholder="Type your answer..." required></textarea>
 
-    <label for="q4">Have you moderated before? If so, where?</label>
+    <label for="q4">What can u do as a mod?</label>
     <textarea id="q4" rows="3" placeholder="Type your answer..." required></textarea>
+
+    <label for="q5">Have you moderated before? </label>
+    <textarea id="q5" rows="3" placeholder="Type your answer..." required></textarea>
 
     <button type="submit">Submit Application</button>
     <p id="responseMsg"></p>
   </form>
 
   <script>
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-
-  const data = {
-    content: "**New Mod Application Received ❄️**",
-    embeds: [{
-      title: "Mod Application",
-      color: 0x5865f2,
-      fields: [
-        { name: "Discord Username", value: document.getElementById('q1').value },
-        { name: "Age", value: document.getElementById('q2').value },
-        { name: "Why they want to be mod", value: document.getElementById('q3').value },
-        { name: "Moderation Experience", value: document.getElementById('q4').value }
-      ],
-      footer: { text: "Application submitted via website" }
-    }]
-  };
-
-  try {
-    const res = await fetch('/api/apply', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    });
-
-    if (res.ok) {
-      responseMsg.textContent = "✅ Application submitted successfully!";
-      responseMsg.className = "success";
-      form.reset();
-    } else {
-      throw new Error("Failed to send");
+    // --- Snowflake generator ---
+    const snowflakeCount = 40;
+    for (let i = 0; i < snowflakeCount; i++) {
+      const snowflake = document.createElement('div');
+      snowflake.classList.add('snowflake');
+      snowflake.textContent = '❄';
+      snowflake.style.left = Math.random() * 100 + 'vw';
+      snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+      snowflake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+      snowflake.style.animationDelay = Math.random() * 5 + 's';
+      document.body.appendChild(snowflake);
     }
-  } catch (err) {
-    responseMsg.textContent = "❌ Error sending application.";
-    responseMsg.className = "error";
-  }
-});
-</script>
 
+    // --- Form submit handler ---
+    const form = document.getElementById('modForm');
+    const responseMsg = document.getElementById('responseMsg');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const data = {
+        content: "**Mod app BRUH**",
+        embeds: [{
+          title: "APP",
+          color: 0x5865f2,
+          fields: [
+            { name: "Name", value: document.getElementById('q1').value },
+            { name: "Age", value: document.getElementById('q2').value },
+            { name: "Why do u want to be mod?", value: document.getElementById('q3').value },
+            { name: "What can u provide as a mod?", value: document.getElementById('q4').value },
+            { name: "Do u have any experience?", value: document.getElementById('q5').value }
+          ],
+          footer: { text: "Application submitted by App" }
+        }]
+      };
+
+      try {
+        const res = await fetch('/api/apply', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        if (res.ok) {
+          responseMsg.textContent = "submitted";
+          responseMsg.className = "success";
+          form.reset();
+        } else {
+          throw new Error("Failed to send");
+        }
+      } catch (err) {
+        responseMsg.textContent = "Error sending application";
+        responseMsg.className = "error";
+      }
+    });
+  </script>
 </body>
 </html>
